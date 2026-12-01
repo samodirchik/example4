@@ -6516,73 +6516,76 @@ img {
   filter: drop-shadow(0 0 22px rgba(147, 197, 253, 0.18));
 }
 
-/* Desktop 2×2 editorial grid for clinical program cards (Kaminskyi proportions) */
+/* Desktop centered 880px Kaminskyi-style sticky stack (1 focused card at a time) */
 @media (min-width: 960px) {
+  .aww-3d-stack-section .aww-section-head {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .aww-stack-perspective {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    padding-bottom: 12px;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-bottom: 28px;
   }
 
   .aww-stack-card {
-    position: relative;
-    top: auto;
-    height: 100%;
-    transform-style: flat;
+    position: sticky;
+    top: 116px;
+    transform-style: preserve-3d;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__inner {
-    height: 100%;
-    min-height: 288px;
-    padding: 28px 218px 28px 32px;
-    border-radius: 20px;
-    background: radial-gradient(240px circle at 84% 66%, rgba(46, 77, 185, 0.065) 0%, rgba(255, 255, 255, 0) 72%), #FFFFFF;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    min-height: 318px;
+    padding: 36px 310px 36px 44px;
+    border-radius: 22px;
+    background: radial-gradient(300px circle at 84% 64%, rgba(46, 77, 185, 0.065) 0%, rgba(255, 255, 255, 0) 72%), #FFFFFF;
+    transition: border-color 0.3s ease, box-shadow 0.35s ease;
   }
 
   .aww-stack-card--dark.aww-stack-card--has-doc .aww-stack-card__inner {
-    background: radial-gradient(280px circle at 84% 64%, rgba(79, 70, 229, 0.34) 0%, rgba(15, 23, 42, 0) 72%), #0F172A;
-  }
-
-  .aww-stack-card:hover .aww-stack-card__inner {
-    transform: translateY(-4px);
+    background: radial-gradient(320px circle at 84% 64%, rgba(79, 70, 229, 0.34) 0%, rgba(15, 23, 42, 0) 72%), #0F172A;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__top {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__title {
-    font-size: clamp(19px, 1.55vw, 23px);
-    line-height: 1.22;
-    margin: 0 0 18px 0;
+    font-size: clamp(21px, 1.85vw, 26px);
+    line-height: 1.2;
+    margin: 0 0 22px 0;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__footer {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
-    gap: 14px;
-    padding-top: 8px;
+    gap: 16px;
+    padding-top: 6px;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__price {
-    font-size: clamp(24px, 2vw, 30px);
+    font-size: 32px;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__actions .aww-row-btn {
-    min-width: 0;
-    padding: 13px 22px;
-    font-size: 11px;
+    min-width: 210px;
+    padding: 14px 26px;
+    font-size: 11.5px;
   }
 
   .aww-stack-card--has-doc .aww-stack-card__portrait {
-    right: 10px;
+    right: 18px;
     bottom: 0;
-    width: 210px;
-    height: 92%;
-    max-height: 266px;
+    width: 262px;
+    height: 94%;
+    max-height: 296px;
   }
 }
 
@@ -6966,8 +6969,10 @@ img {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     padding-top: 12px;
+    min-width: 0;
+    max-width: 100%;
     z-index: 3;
   }
 
@@ -6975,16 +6980,20 @@ img {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
   }
 
   .aww-stack-card__price-label {
-    font-size: 9px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
     margin-bottom: 0;
+    white-space: nowrap;
   }
 
   .aww-stack-card__price {
-    font-size: 20px;
+    font-size: clamp(16px, 4.6vw, 19px);
+    white-space: nowrap;
   }
 
   .aww-stack-card__actions {
@@ -6992,16 +7001,211 @@ img {
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin: 0;
+    min-width: 0;
+    max-width: 62%;
+    flex-shrink: 1;
   }
 
   .aww-stack-card__actions .aww-row-btn,
   .aww-stack-card__actions .aww-btn-editorial {
     width: auto;
-    min-width: 132px;
-    padding: 11px 16px;
-    font-size: 10px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px 12px;
+    font-size: clamp(8.5px, 2.4vw, 9.5px);
+    letter-spacing: 0.05em;
+    gap: 5px;
     white-space: nowrap;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================================================
+   BOUTIQUE PASSE-PARTOUT EDITORIAL CARDS (RESIDENCES & SPACES · 2-COL GRID)
+   ========================================================================= */
+.aww-feature-section {
+  padding: clamp(32px, 4.5vw, 56px) 0 clamp(36px, 5vw, 64px);
+}
+
+.aww-kam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.aww-kam-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  color: var(--aww-ink);
+  text-decoration: none;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 18px 46px -18px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.aww-kam-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(46, 77, 185, 0.24);
+  box-shadow: 0 24px 56px -16px rgba(32, 59, 139, 0.16), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.aww-kam-card__media {
+  position: relative;
+  height: 248px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #E2E8F0;
+  flex-shrink: 0;
+}
+
+.aww-kam-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 44%, rgba(15, 23, 42, 0.08) 100%);
+  pointer-events: none;
+}
+
+.aww-kam-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aww-kam-card:hover .aww-kam-card__media img {
+  transform: scale(1.045);
+}
+
+.aww-kam-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: var(--aww-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #203B8B;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+
+.aww-kam-card__content {
+  padding: 20px 12px 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex: 1 1 auto;
+}
+
+.aww-kam-card__title {
+  font-family: var(--aww-serif);
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--aww-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.aww-kam-card__title em {
+  font-style: normal;
+  color: var(--color-brand-primary);
+}
+
+.aww-kam-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: var(--aww-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aww-kam-btn__arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.aww-kam-card:hover .aww-kam-btn__arrow {
+  transform: translateX(4px);
+}
+
+.aww-kam-btn--primary {
+  background: linear-gradient(135deg, #203B8B 0%, #2E4DB9 55%, #4F46E5 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(165, 180, 252, 0.25);
+  box-shadow: 0 10px 24px -8px rgba(32, 59, 139, 0.42);
+}
+
+.aww-kam-card:hover .aww-kam-btn--primary {
+  box-shadow: 0 14px 28px -8px rgba(46, 77, 185, 0.55);
+}
+
+@media (max-width: 859px) {
+  .aww-kam-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .aww-kam-card {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .aww-kam-card__media {
+    height: 196px;
+    border-radius: 13px;
+  }
+
+  .aww-kam-card__badge {
+    top: 10px;
+    left: 10px;
+    padding: 5px 11px;
+    font-size: 9.5px;
+  }
+
+  .aww-kam-card__content {
+    padding: 14px 6px 6px;
+    gap: 12px;
+  }
+
+  .aww-kam-card__title {
+    font-size: 15px;
+    line-height: 1.24;
+  }
+
+  .aww-kam-btn {
+    padding: 10px 14px;
+    font-size: 11px;
+    gap: 6px;
   }
 }

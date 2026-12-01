@@ -702,6 +702,7 @@
   .header-burger {
     order: 2;
     margin-left: auto;
+    margin-right: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
