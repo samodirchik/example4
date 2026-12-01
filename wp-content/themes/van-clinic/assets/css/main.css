@@ -4586,9 +4586,15 @@ img {
   color: #2E4DB9;
 }
 
+@media (max-width: 1140px) {
+  .boutique-hero {
+    padding-top: 84px;
+  }
+}
+
 @media (max-width: 640px) {
   .boutique-hero {
-    padding: 24px 0 46px;
+    padding: 76px 0 46px;
   }
 
   .boutique-hero__sphere-wrap {
@@ -5077,13 +5083,14 @@ img {
 
 .aww-h2 {
   font-family: var(--aww-serif);
-  font-size: clamp(30px, 3.8vw, 46px);
+  font-size: clamp(22px, 3.4vw, 44px);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--aww-ink);
-  margin: 10px 0 0 0;
+  margin: 0;
+  text-wrap: balance;
 }
 
 .aww-h2 em {
@@ -5093,7 +5100,20 @@ img {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  display: inline-block;
+  display: inline;
+}
+
+@media (max-width: 640px) {
+  .aww-section-head {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .aww-h2 {
+    font-size: clamp(20px, 5.4vw, 24px);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
 }
 
 .aww-h2--light {
@@ -6422,8 +6442,8 @@ img {
   position: relative;
   background: #FFFFFF;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 8px;
-  padding: clamp(26px, 4vw, 44px);
+  border-radius: 16px;
+  padding: clamp(26px, 4vw, 40px);
   box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.06);
   transform-origin: center top;
   will-change: transform;
@@ -6431,6 +6451,50 @@ img {
   -webkit-backface-visibility: hidden;
   overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.aww-stack-card--has-doc .aww-stack-card__inner {
+  padding: 30px 280px 30px 38px;
+  min-height: 272px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.aww-stack-card--has-doc .aww-stack-card__top,
+.aww-stack-card--has-doc .aww-stack-card__body,
+.aww-stack-card--has-doc .aww-stack-card__footer {
+  position: relative;
+  z-index: 2;
+}
+
+.aww-stack-card__portrait {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  width: 240px;
+  height: 92%;
+  max-height: 268px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.aww-stack-card__portrait img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(-8px 6px 18px rgba(15, 23, 42, 0.11));
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aww-stack-card:hover .aww-stack-card__portrait img {
+  transform: scale(1.035) translateY(-2px);
 }
 
 .aww-stack-card:hover .aww-stack-card__inner {
@@ -6443,9 +6507,83 @@ img {
 }
 
 .aww-stack-card--dark .aww-stack-card__inner {
-  background: #0F172A;
+  background: radial-gradient(340px circle at 86% 62%, rgba(79, 70, 229, 0.32) 0%, rgba(15, 23, 42, 0) 70%), #0F172A;
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #F8FAFC;
+}
+
+.aww-stack-card--dark .aww-stack-card__portrait img {
+  filter: drop-shadow(0 0 22px rgba(147, 197, 253, 0.18));
+}
+
+/* Desktop 2×2 editorial grid for clinical program cards (Kaminskyi proportions) */
+@media (min-width: 960px) {
+  .aww-stack-perspective {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding-bottom: 12px;
+  }
+
+  .aww-stack-card {
+    position: relative;
+    top: auto;
+    height: 100%;
+    transform-style: flat;
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__inner {
+    height: 100%;
+    min-height: 288px;
+    padding: 28px 218px 28px 32px;
+    border-radius: 20px;
+    background: radial-gradient(240px circle at 84% 66%, rgba(46, 77, 185, 0.065) 0%, rgba(255, 255, 255, 0) 72%), #FFFFFF;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  }
+
+  .aww-stack-card--dark.aww-stack-card--has-doc .aww-stack-card__inner {
+    background: radial-gradient(280px circle at 84% 64%, rgba(79, 70, 229, 0.34) 0%, rgba(15, 23, 42, 0) 72%), #0F172A;
+  }
+
+  .aww-stack-card:hover .aww-stack-card__inner {
+    transform: translateY(-4px);
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__top {
+    margin-bottom: 14px;
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__title {
+    font-size: clamp(19px, 1.55vw, 23px);
+    line-height: 1.22;
+    margin: 0 0 18px 0;
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 14px;
+    padding-top: 8px;
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__price {
+    font-size: clamp(24px, 2vw, 30px);
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__actions .aww-row-btn {
+    min-width: 0;
+    padding: 13px 22px;
+    font-size: 11px;
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__portrait {
+    right: 10px;
+    bottom: 0;
+    width: 210px;
+    height: 92%;
+    max-height: 266px;
+  }
 }
 
 .aww-stack-card__top {
@@ -6454,13 +6592,13 @@ img {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 22px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .aww-stack-card--dark .aww-stack-card__top {
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  border-bottom: none;
 }
 
 .aww-stack-card__num {
@@ -6566,12 +6704,12 @@ img {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(59, 91, 219, 0.14);
+  padding-top: 16px;
+  border-top: none;
 }
 
 .aww-stack-card--dark .aww-stack-card__footer {
-  border-top-color: rgba(165, 180, 252, 0.2);
+  border-top: none;
 }
 
 .aww-stack-card__price-label {
@@ -6764,52 +6902,80 @@ img {
     transform-style: preserve-3d;
   }
 
-  .aww-stack-card__inner {
-    padding: 22px 18px 24px;
+  .aww-stack-card__inner,
+  .aww-stack-card--has-doc .aww-stack-card__inner {
+    padding: 18px 16px 18px;
+    min-height: 244px;
     box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.16);
-    border-radius: 12px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .aww-stack-card__portrait {
+    right: 4px;
+    bottom: 0;
+    width: 148px;
+    height: 214px;
+    max-height: 214px;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .aww-stack-card__top {
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 0;
+    border-bottom: none;
+    gap: 6px;
   }
 
-  .aww-stack-card__num {
-    font-size: 17px;
+  .aww-stack-card__badges {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
   }
 
   .aww-pill {
-    font-size: 9px;
-    padding: 3px 8px;
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+    padding: 4px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .aww-stack-card--has-doc .aww-stack-card__body {
+    max-width: 62%;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
   }
 
   .aww-stack-card__title {
-    font-size: 18px;
-    line-height: 1.25;
-    margin-bottom: 8px;
-  }
-
-  .aww-stack-card__desc {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 1.24;
+    margin-bottom: 6px;
   }
 
   .aww-stack-card__footer {
     display: flex;
     flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-top: 14px;
+    gap: 10px;
+    padding-top: 12px;
+    z-index: 3;
   }
 
   .aww-stack-card__price-box {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    flex-shrink: 0;
   }
 
   .aww-stack-card__price-label {
@@ -6822,14 +6988,20 @@ img {
   }
 
   .aww-stack-card__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
     margin: 0;
   }
 
   .aww-stack-card__actions .aww-row-btn,
   .aww-stack-card__actions .aww-btn-editorial {
     width: auto;
-    min-width: 130px;
-    padding: 10px 16px;
-    font-size: 10.5px;
+    min-width: 132px;
+    padding: 11px 16px;
+    font-size: 10px;
+    white-space: nowrap;
   }
 }
